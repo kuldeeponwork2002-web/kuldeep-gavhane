@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuldeep Gavhane Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: drawing sheet. Name and title block, part sheets in a grid, then background. */
+:root{--bg:#f3f6f9;--sheet:#ffffff;--fg:#142233;--muted:#55667a;--line:#b9c7d6;--accent:#1457a8;
+--display:'Barlow Condensed',Arial Narrow,sans-serif;--body:'Barlow',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1824;--sheet:#142233;--fg:#e6eef7;--muted:#9fb1c6;--line:#34485f;--accent:#7db6ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1824;--sheet:#142233;--fg:#e6eef7;--muted:#9fb1c6;--line:#34485f;--accent:#7db6ff;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body)}
+main{max-width:960px;margin:0 auto;padding-block:40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,9vw,4.6rem);text-transform:uppercase}
+h2{font-size:1.9rem;margin:48px 0 16px;border-bottom:2px solid var(--fg);padding-bottom:6px}
+h3{font-size:1.35rem}
+p{margin:8px 0;max-width:65ch}
+.role{color:var(--accent);font-weight:600;font-size:1.15rem}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0 0}
+dl div{background:var(--sheet);padding:10px 14px;min-width:0}
+dt{color:var(--muted);font-size:.8rem}dd{margin:0;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+article{background:var(--sheet);border:1px solid var(--line);padding:14px;min-width:0}
+.view{aspect-ratio:4/3;border:1px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--muted);padding:12px;margin-bottom:12px}
+.todo{color:var(--muted)}
+ul{padding-left:18px;margin:8px 0}
+img,video,model-viewer{width:100%;max-width:100%;display:block;margin-bottom:12px}
+model-viewer{aspect-ratio:4/3;height:auto}
+a{color:var(--accent)}
+:root{color-scheme:light}body{margin:0}
+</style>
+</head>
+<body>
+<main>
+<h1>Kuldeep Gavhane</h1>
+<p class="role">Aerospace Design Engineer · CAD / FEA / CFD</p>
+<p>Aerospace engineering graduate based in Bangalore, with CFD airfoil analysis experience from DRDO and a working toolkit across CAD and simulation.</p>
+<dl>
+<div><dt>Education</dt><dd>Aerospace Engineering, VIT, 2024</dd></div>
+<div><dt>CAD</dt><dd>CATIA V5, Siemens NX, SolidWorks</dd></div>
+<div><dt>Analysis</dt><dd>ANSYS Fluent, XFLR5</dd></div>
+<div><dt>Programming and data</dt><dd>MATLAB, Python, MySQL, Power BI, Tableau</dd></div>
+</dl>
+
+<h2>CAD and FEA practice models</h2>
+<div class="grid" id="parts"></div>
+
+<h2>Experience and projects</h2>
+<h3>CMO / R&amp;D Lead, NAW Motors</h3>
+<p>Electric vehicle innovation.</p>
+<h3>Intern, DRDO Advanced Systems Laboratory</h3>
+<p>Project VEDA: CFD and airfoil analysis.</p>
+<h3>Autonomous SWARM UAV</h3>
+<p>Student project.</p>
+</main>
+<script src="parts.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>
+const box=document.getElementById("parts");
+const add=(parent,tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;parent.appendChild(e);return e};
+for(const p of PARTS){
+  const card=add(box,"article");
+  for(const file of p.files||[]){
+    const ext=file.split(".").pop().toLowerCase();
+    let m;
+    if(["mp4","webm"].includes(ext)){m=add(card,"video");m.controls=true;m.preload="metadata"}
+    else if(ext==="glb"){m=add(card,"model-viewer");m.setAttribute("camera-controls","");m.setAttribute("alt",p.name)}
+    else{m=add(card,"img");m.alt=p.name;m.loading="lazy"}
+    m.setAttribute("src",encodeURIComponent(file));
+  }
+  if(!(p.files||[]).length){const v=add(card,"div","Image, video or 3D model to be added");v.className="view"}
+  add(card,"h3",p.name);
+  const ul=add(card,"ul");
+  for(const d of p.details||[])add(ul,"li",d);
+}
+</script>
+</body>
+</html>
